@@ -19,7 +19,7 @@ WORKDIR /app/backend-add-mc
 RUN wget -qO- https://astral.sh/uv/install.sh -O install_uv.sh
 RUN INCUBATOR_VER=1 sh install_uv.sh
 COPY backend-add-mc/pyproject.toml ./
-RUN /root/.local/bin/uv sync
+RUN /root/.local/bin/uv sync && /root/.local/bin/uv cache clean
 COPY backend-add-mc/ ./
 
 WORKDIR /app
