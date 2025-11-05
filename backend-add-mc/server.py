@@ -79,7 +79,7 @@ def upload_file():
     if file_type == 'json' and not smiles_field:
         return jsonify({'error': 'SMILES field is required for JSON'}), 400
 
-    temp_file_path = os.path.join(script_dir, f'temp_{"".join(random.choice("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890") for _ in range(5))}.{file_type}')
+    temp_file_path = os.path.join(script_dir, '..', 'temp', f'{"".join(random.choice("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890") for _ in range(5))}.{file_type}')
     file.save(temp_file_path)
 
     output_file_path = temp_file_path.replace('.csv', '_mc.csv').replace('.json', '_mc.json')
@@ -129,7 +129,7 @@ def upload_file():
 
 @app.route('/download/<filename>', methods=['GET'])
 def download_file(filename):
-    return send_file(filename, as_attachment=True)
+    return send_file(os.path.join(script_dir, '..', 'temp', filename), as_attachment=True)
 
 
 def join_and_save_json(fp, dict_data, df):
