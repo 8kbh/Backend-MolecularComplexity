@@ -104,9 +104,13 @@ func processingSSE(input_fp string, smiles_column, mc_column, target_column, ski
 				}
 			}
 			// fmt.Println(batch_start + i + 1)
-			progressChan <- "data: " + strconv.Itoa(batch_start+i+1)
+			if (batch_start+i+1)%100 == 0 {
+				progressChan <- "data: " + strconv.Itoa(batch_start+i+1)
+			}
 		}
 	}
+	progressChan <- "data: " + strconv.Itoa(number_of_attempts)
+
 	utils.SaveTopCorrelationsToCSV(top_pearson_positive, output_base_fp, fmt.Sprintf("_corr_%d_%d_pearson+_top%d.csv", number_of_attempts, sample_size, keep_top))
 	utils.SaveTopCorrelationsToCSV(top_pearson_negative, output_base_fp, fmt.Sprintf("_corr_%d_%d_pearson-_top%d.csv", number_of_attempts, sample_size, keep_top))
 	utils.SaveTopCorrelationsToCSV(top_spearman_positive, output_base_fp, fmt.Sprintf("_corr_%d_%d_spearman+_top%d.csv", number_of_attempts, sample_size, keep_top))
