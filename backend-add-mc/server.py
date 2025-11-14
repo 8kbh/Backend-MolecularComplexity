@@ -132,6 +132,14 @@ def download_file(filename):
     return send_file(os.path.join(script_dir, '..', 'temp', filename), as_attachment=True)
 
 
+@app.route('/single-prediction', methods=['POST'])
+def single_prediction():
+    data = request.get_json()
+    smiles = data.get("smiles")
+    prediction = predictor.predict([smiles,])[0]
+    return jsonify({"molecular_complexity": prediction})
+
+
 def join_and_save_json(fp, dict_data, df):
     json_joined = dict_data.copy()
     for i, row in enumerate(df.itertuples(), start=0):
