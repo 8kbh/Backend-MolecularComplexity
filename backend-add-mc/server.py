@@ -136,8 +136,13 @@ def download_file(filename):
 def single_prediction():
     data = request.get_json()
     smiles = data.get("smiles")
-    prediction = predictor.predict([smiles,])[0]
-    return jsonify({"molecular_complexity": prediction})
+    if not smiles:
+        return jsonify({'error': 'no smiles provided'}), 400
+    try:
+        prediction = predictor.predict([smiles,])[0]
+    except Exception as e:
+        return jsonify({'error': f'{e}'}), 500
+    return jsonify({"molecular_complexity": prediction}), 200
 
 
 def join_and_save_json(fp, dict_data, df):
