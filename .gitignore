@@ -1,5 +1,6 @@
 ./backend/sync.bat
 ./backend-add-mc/mc/scscorer/models/example_model
+./backend-add-mc/data/*
 
 # Python-generated files
 __pycache__/
