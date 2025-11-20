@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  mc-backend:
+    image: mc-back:latest   # or build: ./backend
+    container_name: mc-backend
+    ports:
+      - "50000:5000"
+    restart: unless-stopped
+
+  mc-front:
+    image: mc-front:latest   # or build: ./frontend
+    container_name: mc-frontend
+    ports:
+      - "8501:8501"          # or "3000:80" if frontend serves on port 80 internally
+      # - "443:443"      # if using HTTPS
+    environment:
+      MC_CORR_HOST: "http://mc-backend:8080"   # internal Docker DNS
+      MC_ADD_HOST: "http://10.30.59.194:50000"    # same container, different port
+    volumes:
+      - /home/olegk/webapp-molecular-complexity/text:/app/text
+    depends_on:
+      - mc-backend
+    restart: unless-stopped
