@@ -138,7 +138,7 @@
 
 ### 🚀 Запуск
 
-Скачайте файл по [ссылке](https://drive.google.com/file/d/1JatMaqwZvjAmyE-rznIihQa6WF8U4poy/view?usp=sharing), распакуйте и скопируйте файл model.pkl в `./backend-add-mc/data`
+❗ Скачайте файл по [ссылке](https://drive.google.com/file/d/1JatMaqwZvjAmyE-rznIihQa6WF8U4poy/view?usp=sharing), распакуйте и скопируйте файл model.pkl в `./backend-add-mc/data`
 
 ```bash
 docker build -t mc-back .
