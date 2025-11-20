@@ -137,6 +137,9 @@
 Объём образа достаточно большой в основном из-за python библиотек необходимых для предсказания молекулярной сложности
 
 ### 🚀 Запуск
+
+Скачайте файл по [ссылке](https://drive.google.com/file/d/1JatMaqwZvjAmyE-rznIihQa6WF8U4poy/view?usp=sharing), распакуйте и скопируйте файл model.pkl в `./backend-add-mc/data`
+
 ```bash
 docker build -t mc-back .
 docker run -p 5000:5000 -p 8080:8080 mc-back
